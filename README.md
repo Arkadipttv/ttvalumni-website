@@ -1,11 +1,11 @@
-# Tribeni Tissues Vidyapith Alumni Association
+# TTVians Alumni Association
 
-The association website is a static, single-page site in `index.html`; no build tools are needed. Edit the text, event details, committee placeholders, and contact information directly in that file, then push changes to `main`. The GitHub Actions workflow deploys the site automatically after GitHub Pages is enabled for the repository.
+The site is a static, single-page website in `index.html`; no build tools are needed. Edit the copy, Alumni Meet details, gallery labels, or office-bearer information there, then push changes to `main`. The GitHub Actions workflow deploys the site automatically.
 
-## GitHub Pages setup
+## GitHub Pages and domain
 
-In the repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. The workflow in `.github/workflows/deploy.yml` then publishes the site on pushes to `main`.
+In **Settings → Pages**, keep **Build and deployment → Source** set to **GitHub Actions**. The custom domain is `www.ttvalumni.org` and is recorded in `CNAME`.
 
-## Custom domain
+At BigRock, point the apex (`@`) to GitHub Pages using its four current A records, and point `www` to `Arkadipttv.github.io` with a CNAME. Confirm the current recommendations in **Settings → Pages**. DNS changes propagate automatically; after they resolve, use **Check again** and enable **Enforce HTTPS** when available.
 
-`CNAME` contains `ttvalumni.org`. In your DNS provider, point the apex (`@`) to GitHub Pages' current A/AAAA records, and optionally point `www` to `Arkadipttv.github.io` with a CNAME. Verify the recommended records in **Settings → Pages** and allow time for DNS propagation and HTTPS provisioning. The association membership form currently validates in the browser only; it does not transmit submissions.
+Membership registration opens soon. There is no registration form on this site; use the membership enquiry email link to contact the association.
