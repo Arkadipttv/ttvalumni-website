@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1B365D">
+  <meta name="description" content="The Tribeni Tissues Vidyapith Alumni Association brings together generations of alumni to preserve our heritage and inspire the future.">
+  <title>Tribeni Tissues Vidyapith Alumni Association</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #1B365D;
+      --navy-dark: #122744;
+      --gold: #D97706;
+      --gold-light: #FEF3C7;
+      --ink: #1F2937;
+      --muted: #64748B;
+      --paper: #F7F8FA;
+      --white: #FFFFFF;
+      --line: #E2E8F0;
+      --shadow: 0 16px 40px rgba(27, 54, 93, .10);
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'Inter', Arial, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body { margin: 0; color: var(--ink); background: var(--white); font-family: var(--sans); line-height: 1.65; }
+    a { color: inherit; }
+    button, input { font: inherit; }
+    .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .section { padding: 88px 0; }
+    .section-kicker { margin: 0 0 10px; color: var(--gold); font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .section-title { margin: 0; color: var(--navy); font: 700 clamp(2rem, 4vw, 2.8rem)/1.2 var(--serif); }
+    .section-intro { max-width: 680px; margin: 14px auto 0; color: var(--muted); }
+    .section-heading { margin: 0 auto 42px; text-align: center; }
+    .site-header { position: sticky; z-index: 20; top: 0; background: rgba(255,255,255,.96); border-bottom: 1px solid rgba(226,232,240,.85); backdrop-filter: blur(12px); }
+    .nav-wrap { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--navy); text-decoration: none; font-weight: 700; line-height: 1.2; }
+    .brand-mark { width: 42px; height: 42px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 50%; color: var(--white); background: var(--navy); font: 700 1rem var(--serif); }
+    .brand small { display: block; margin-top: 4px; color: var(--muted); font-size: .68rem; font-weight: 500; }
+    .nav-links { display: flex; align-items: center; gap: 25px; }
+    .nav-links a { color: var(--navy); text-decoration: none; font-size: .9rem; font-weight: 600; }
+    .nav-links a:hover, .footer-links a:hover { color: var(--gold); }
+    .menu-toggle { display: none; padding: 8px; border: 0; background: transparent; color: var(--navy); cursor: pointer; }
+    .hero { position: relative; overflow: hidden; min-height: 600px; display: flex; align-items: center; color: var(--white); background: linear-gradient(110deg, rgba(18,39,68,.98), rgba(27,54,93,.83)), radial-gradient(circle at 82% 25%, #547297, #1B365D 58%); }
+    .hero::after { position: absolute; right: -100px; bottom: -260px; width: 610px; height: 610px; border: 1px solid rgba(255,255,255,.16); border-radius: 50%; content: ''; box-shadow: 0 0 0 48px rgba(255,255,255,.035), 0 0 0 96px rgba(255,255,255,.025); }
+    .hero-content { position: relative; z-index: 1; max-width: 760px; padding: 96px 0; }
+    .hero-kicker { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 20px; color: #FCDFA8; font-size: .82rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .hero-kicker::before { width: 28px; height: 2px; background: var(--gold); content: ''; }
+    h1 { max-width: 780px; margin: 0; font: 700 clamp(2.7rem, 7vw, 5rem)/1.08 var(--serif); letter-spacing: -.035em; }
+    .hero-copy { max-width: 670px; margin: 23px 0 30px; color: #D9E3F0; font-size: clamp(1.05rem, 2vw, 1.28rem); }
+    .button-row { display: flex; flex-wrap: wrap; gap: 13px; }
+    .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 12px 21px; border: 1px solid transparent; border-radius: 7px; text-decoration: none; font-size: .92rem; font-weight: 700; transition: transform .2s, background .2s; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: #fff; background: var(--gold); }
+    .button-primary:hover { background: #B45309; }
+    .button-outline { border-color: rgba(255,255,255,.58); color: #fff; background: rgba(255,255,255,.06); }
+    .button-outline:hover { background: rgba(255,255,255,.15); }
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: center; }
+    .about-copy p { color: var(--muted); }
+    .about-copy .section-title { margin-bottom: 18px; }
+    .heritage-note { margin-top: 25px; padding-left: 18px; border-left: 3px solid var(--gold); color: var(--navy); font-family: var(--serif); font-size: 1.14rem; }
+    .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .stat-card { min-height: 142px; padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); box-shadow: var(--shadow); }
+    .stat-card:first-child { grid-column: span 2; background: var(--navy); color: var(--white); }
+    .stat-number { display: block; color: var(--gold); font: 700 2.2rem/1.1 var(--serif); }
+    .stat-card:first-child .stat-number { color: #FBBF63; }
+    .stat-label { display: block; margin-top: 9px; color: var(--muted); font-size: .9rem; }
+    .stat-card:first-child .stat-label { color: #D9E3F0; }
+    .soft-section { background: var(--paper); }
+    .events-grid, .activity-grid, .committee-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .event-card, .activity-card, .person-card { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--white); box-shadow: 0 8px 26px rgba(27,54,93,.06); }
+    .event-top { padding: 22px 23px 18px; color: var(--white); background: var(--navy); }
+    .event-label { color: #FCDFA8; font-size: .73rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .event-top h3 { margin: 7px 0 0; font: 600 1.36rem var(--serif); }
+    .event-body { padding: 21px 23px 23px; }
+    .event-meta { display: grid; gap: 7px; margin-bottom: 18px; color: var(--muted); font-size: .9rem; }
+    .event-meta strong { color: var(--navy); }
+    .button-small { min-height: 40px; padding: 9px 15px; color: var(--navy); border-color: #CBD5E1; font-size: .85rem; }
+    .button-small:hover { background: var(--gold-light); }
+    .activity-card { padding: 28px; }
+    .activity-icon { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 12px; color: var(--gold); background: var(--gold-light); font-size: 1.25rem; font-weight: 700; }
+    .activity-card h3, .person-card h3 { margin: 20px 0 8px; color: var(--navy); font: 600 1.2rem var(--serif); }
+    .activity-card p, .person-card p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .membership { color: var(--white); background: var(--navy); }
+    .membership .section-title { color: var(--white); }
+    .membership .section-intro { color: #D9E3F0; }
+    .form-card { max-width: 810px; margin: 0 auto; padding: 34px; border-radius: 14px; color: var(--ink); background: var(--white); box-shadow: var(--shadow); }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 19px; }
+    .field { display: grid; gap: 7px; }
+    .field-full { grid-column: 1 / -1; }
+    .field label { color: var(--navy); font-size: .88rem; font-weight: 600; }
+    .field input { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid #CBD5E1; border-radius: 6px; color: var(--ink); background: #fff; }
+    .field input:focus { outline: 3px solid rgba(217,119,6,.22); border-color: var(--gold); }
+    .form-actions { margin-top: 22px; }
+    .form-note { margin: 14px 0 0; color: var(--muted); font-size: .82rem; }
+    .form-message { display: none; margin: 18px 0 0; padding: 13px 15px; border-radius: 6px; color: #14532D; background: #DCFCE7; font-size: .9rem; }
+    .form-message.is-visible { display: block; }
+    .person-card { padding: 25px; text-align: center; }
+    .person-avatar { width: 74px; height: 74px; display: grid; place-items: center; margin: 0 auto; border: 1px solid #F3D6A9; border-radius: 50%; color: var(--gold); background: var(--gold-light); font: 700 1.2rem var(--serif); }
+    .person-card h3 { margin-top: 16px; }
+    .person-role { color: var(--gold) !important; font-size: .8rem !important; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    footer { padding: 52px 0 20px; color: #D9E3F0; background: var(--navy-dark); }
+    .footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 40px; padding-bottom: 35px; }
+    footer h2, footer h3 { margin: 0 0 13px; color: #fff; font: 600 1.15rem var(--serif); }
+    footer p { margin: 0; color: #B8C6D8; font-size: .9rem; }
+    footer a { color: #D9E3F0; text-decoration: none; }
+    .footer-links { display: grid; gap: 7px; font-size: .9rem; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 16px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.15); color: #AFC0D3; font-size: .8rem; }
+    :focus-visible { outline: 3px solid #FBBF63; outline-offset: 3px; }
+    @media (max-width: 800px) {
+      .menu-toggle { display: inline-grid; place-items: center; }
+      .nav-links { position: absolute; top: 74px; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 8px 20px 16px; border-bottom: 1px solid var(--line); background: #fff; box-shadow: 0 12px 20px rgba(27,54,93,.08); }
+      .nav-links.is-open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 11px 0; }
+      .about-grid { grid-template-columns: 1fr; gap: 32px; }
+      .events-grid, .activity-grid, .committee-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 30px, 1120px); }
+      .section { padding: 68px 0; }
+      .brand { font-size: .85rem; }
+      .brand-mark { width: 38px; height: 38px; }
+      .hero { min-height: 540px; }
+      .hero-content { padding: 75px 0; }
+      .events-grid, .activity-grid, .committee-grid, .form-grid, .footer-grid { grid-template-columns: 1fr; }
+      .field-full { grid-column: auto; }
+      .form-card { padding: 23px 19px; }
+      .stat-card { min-height: 125px; padding: 20px; }
+      .footer-bottom { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="TT Vidyapith Alumni Association home">
+        <span class="brand-mark" aria-hidden="true">TT</span>
+        <span>TT Vidyapith Alumni Association<small>Tribeni, Hooghly</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">
+        <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <nav class="nav-links" id="primary-navigation" aria-label="Main navigation">
+        <a href="#about">About</a><a href="#events">Events</a><a href="#initiatives">Initiatives</a><a href="#committee">Committee</a><a href="#membership">Join Us</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <p class="hero-kicker">One school. A lifetime of connection.</p>
+        <h1>Tribeni Tissues Vidyapith Alumni Association</h1>
+        <p class="hero-copy">Connecting Generations, Preserving Legacy, Inspiring the Future</p>
+        <div class="button-row">
+          <a class="button button-primary" href="#membership">Join the Association</a>
+          <a class="button button-outline" href="#events">Upcoming Events</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <p class="section-kicker">Our shared story</p>
+          <h2 class="section-title">A heritage rooted in Tribeni</h2>
+          <p>From the banks of the Hooghly to communities across the world, Tribeni Tissues Vidyapith has shaped generations with knowledge, friendship, and values that last a lifetime. Our Alumni Association brings former students together to celebrate that heritage and support the generations who follow.</p>
+          <p>Whether you left the school decades ago or just recently, you have a place in this growing community. Reconnect with classmates, share your experience, and help keep the spirit of our school thriving.</p>
+          <p class="heritage-note">“The friendships and lessons we carry from school become the foundations we build our futures on.”</p>
+        </div>
+        <div class="stat-grid" aria-label="Association highlights">
+          <article class="stat-card"><span class="stat-number">Generations</span><span class="stat-label">Of alumni connected by one school and a shared sense of belonging.</span></article>
+          <article class="stat-card"><span class="stat-number">1</span><span class="stat-label">Vibrant alumni community</span></article>
+          <article class="stat-card"><span class="stat-number">∞</span><span class="stat-label">Ways to give back</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft-section" id="events">
+      <div class="container">
+        <div class="section-heading"><p class="section-kicker">Save the date</p><h2 class="section-title">Upcoming Events &amp; Annual Reunion</h2><p class="section-intro">Come back to where it all began. Event details will be updated as plans are confirmed.</p></div>
+        <div class="events-grid">
+          <article class="event-card"><div class="event-top"><span class="event-label">Annual gathering</span><h3>Alumni Annual Reunion</h3></div><div class="event-body"><div class="event-meta"><span><strong>Date:</strong> To be announced</span><span><strong>Time:</strong> To be announced</span><span><strong>Venue:</strong> Tribeni Tissues Vidyapith</span></div><a class="button button-small" href="#membership">Register interest</a></div></article>
+          <article class="event-card"><div class="event-top"><span class="event-label">Learning &amp; connection</span><h3>Alumni Meet-up</h3></div><div class="event-body"><div class="event-meta"><span><strong>Date:</strong> To be announced</span><span><strong>Time:</strong> To be announced</span><span><strong>Venue:</strong> Tribeni, Hooghly</span></div><a class="button button-small" href="#membership">Register interest</a></div></article>
+          <article class="event-card"><div class="event-top"><span class="event-label">Community</span><h3>Homecoming Celebration</h3></div><div class="event-body"><div class="event-meta"><span><strong>Date:</strong> To be announced</span><span><strong>Time:</strong> To be announced</span><span><strong>Venue:</strong> To be announced</span></div><a class="button button-small" href="#membership">Register interest</a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="initiatives">
+      <div class="container">
+        <div class="section-heading"><p class="section-kicker">Stronger together</p><h2 class="section-title">Initiatives &amp; Activities</h2><p class="section-intro">A community shaped by the support we share and the opportunities we create together.</p></div>
+        <div class="activity-grid">
+          <article class="activity-card"><span class="activity-icon" aria-hidden="true">01</span><h3>Scholarships &amp; Mentorship</h3><p>Connect students with alumni guidance, career insights, and opportunities to help them take their next step with confidence.</p></article>
+          <article class="activity-card"><span class="activity-icon" aria-hidden="true">02</span><h3>Annual Reunion</h3><p>Bring classmates and generations together to revisit school memories, celebrate our shared story, and make new connections.</p></article>
+          <article class="activity-card"><span class="activity-icon" aria-hidden="true">03</span><h3>Community Outreach</h3><p>Put our collective experience and goodwill to work in support of the school and the wider Tribeni community.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section membership" id="membership">
+      <div class="container">
+        <div class="section-heading"><p class="section-kicker">Stay connected</p><h2 class="section-title">Join the Association</h2><p class="section-intro">Add your details to reconnect with fellow alumni and hear about association activities.</p></div>
+        <form class="form-card" id="membership-form">
+          <div class="form-grid">
+            <div class="field"><label for="full-name">Name</label><input id="full-name" name="name" type="text" autocomplete="name" required minlength="2" placeholder="Your full name"></div>
+            <div class="field"><label for="batch">Passing Year / Batch</label><input id="batch" name="batch" type="text" inputmode="numeric" required maxlength="30" placeholder="e.g. 2008"></div>
+            <div class="field"><label for="profession">Profession / City</label><input id="profession" name="profession" type="text" required maxlength="100" placeholder="e.g. Teacher, Kolkata"></div>
+            <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+            <div class="field field-full"><label for="phone">Phone / WhatsApp</label><input id="phone" name="phone" type="tel" autocomplete="tel" required minlength="7" maxlength="25" pattern="[+0-9() .-]{7,25}" placeholder="Your contact number"></div>
+          </div>
+          <div class="form-actions"><button class="button button-primary" type="submit">Submit registration</button></div>
+          <p class="form-note">This form validates your details in your browser and does not transmit or store them. To complete registration, email us at <a href="mailto:contact@ttvalumni.org">contact@ttvalumni.org</a>.</p>
+          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="committee">
+      <div class="container">
+        <div class="section-heading"><p class="section-kicker">Guiding our community</p><h2 class="section-title">Executive Committee</h2><p class="section-intro">Meet the volunteers helping bring our alumni community together. Profiles will be added soon.</p></div>
+        <div class="committee-grid">
+          <article class="person-card"><div class="person-avatar" aria-hidden="true">TT</div><h3>To be announced</h3><p class="person-role">President</p></article>
+          <article class="person-card"><div class="person-avatar" aria-hidden="true">TT</div><h3>To be announced</h3><p class="person-role">Secretary</p></article>
+          <article class="person-card"><div class="person-avatar" aria-hidden="true">TT</div><h3>To be announced</h3><p class="person-role">Treasurer</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div><h2>Tribeni Tissues Vidyapith Alumni Association</h2><p>Connecting generations and celebrating the school community that brings us together.</p></div>
+        <div><h3>Contact</h3><p>Tribeni, Hooghly<br>West Bengal, India<br><a href="mailto:contact@ttvalumni.org">contact@ttvalumni.org</a></p></div>
+        <div><h3>Quick links</h3><nav class="footer-links" aria-label="Footer navigation"><a href="#about">About Us</a><a href="#events">Upcoming Events</a><a href="#initiatives">Initiatives</a><a href="#membership">Join the Association</a></nav></div>
+      </div>
+      <div class="footer-bottom"><span>&copy; <span id="current-year"></span> Tribeni Tissues Vidyapith Alumni Association</span><span>Made with pride in Tribeni</span></div>
+    </div>
+  </footer>
+  <script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navigation = document.querySelector('#primary-navigation');
+    menuToggle.addEventListener('click', () => {
+      const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!isExpanded));
+      menuToggle.setAttribute('aria-label', isExpanded ? 'Open navigation menu' : 'Close navigation menu');
+      navigation.classList.toggle('is-open', !isExpanded);
+    });
+    navigation.addEventListener('click', (event) => {
+      if (event.target.closest('a')) {
+        navigation.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open navigation menu');
+      }
+    });
+    document.querySelector('#current-year').textContent = new Date().getFullYear();
+    document.querySelector('#membership-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+      const name = form.elements.name.value.trim();
+      const message = document.querySelector('#form-message');
+      message.textContent = `Thank you, ${name}! Your details passed validation. Please email contact@ttvalumni.org to complete your registration.`;
+      message.classList.add('is-visible');
+    });
+  </script>
+</body>
+</html>
