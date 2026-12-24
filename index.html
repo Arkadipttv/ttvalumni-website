@@ -75,7 +75,7 @@
     .brand-caption { display: block; margin-top: 2px; color: var(--muted); font-size: .7rem; font-weight: 500; }
 
     .nav-links { display: none; align-items: center; gap: 4px; }
-    .nav-links a { position: relative; padding: 8px 11px; border-radius: 999px; color: #4a566b; font-size: .84rem; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background .2s, color .2s; }
+    .nav-links a { position: relative; padding: 8px 8px; border-radius: 999px; color: #4a566b; font-size: .84rem; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background .2s, color .2s; }
     .nav-links a:hover, .nav-links a[aria-current="location"] { color: var(--navy-700); background: var(--gold-pale); }
     .nav-actions { display: flex; align-items: center; gap: 10px; }
     .nav-actions .btn { min-height: 42px; padding: 9px 18px; font-size: .84rem; }
@@ -280,13 +280,13 @@
       .footer-grid > :first-child { grid-column: auto; }
     }
 
-    /* ≥ 1120px: inline desktop nav */
-    @media (min-width: 1120px) {
+    /* ≥ 1240px: inline desktop nav */
+    @media (min-width: 1240px) {
       .nav-links { display: flex; }
       .menu-toggle, .mobile-nav { display: none; }
     }
 
-    @media (max-width: 1119px) { .nav-actions .btn { display: none; } }
+    @media (max-width: 1239px) { .nav-actions .btn { display: none; } }
     @media (max-width: 380px) {
       .brand-caption { display: none; }
       .hero-cta .btn { width: 100%; }
@@ -315,7 +315,7 @@
         <span class="brand-text"><span class="brand-name">TTV Alumni Association</span><span class="brand-caption">Tribeni Tissues Vidyapith · Est. 1962</span></span>
       </a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#home">Home</a><a href="#about">About</a><a href="#meet">Alumni Meet</a><a href="#membership">Membership</a><a href="#gallery">Gallery</a><a href="#jobs">Jobs</a><a href="#achievements">Achievements</a><a href="#contributions">Contribute</a><a href="#contact">Contact</a>
+        <a href="#home">Home</a><a href="#meet">Alumni Meet</a><a href="#membership">Membership</a><a href="#gallery">Gallery</a><a href="#achievements">Achievements</a><a href="#contributions">Contribute</a><a href="#community">Committee</a><a href="#contact">Contact</a>
       </nav>
       <div class="nav-actions">
         <a class="btn btn-dark" href="https://shoz.in/o/01a21261-a374-7817-8fb7-c69b0a81811a">Member sign in</a>
@@ -328,7 +328,7 @@
   </header>
 
   <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
-    <a href="#home">Home</a><a href="#about">About Us</a><a href="#meet">Alumni Meet</a><a href="#membership">Membership</a><a href="#gallery">Gallery</a><a href="#jobs">Job Alerts</a><a href="#achievements">Achievements</a><a href="#contributions">Contributions</a><a href="#contact">Contact</a>
+    <a href="#home">Home</a><a href="#meet">Alumni Meet</a><a href="#membership">Membership</a><a href="#gallery">Gallery</a><a href="#jobs">Job Alerts</a><a href="#achievements">Achievements</a><a href="#contributions">Contributions</a><a href="#community">Committee</a><a href="#contact">Contact</a>
     <a class="btn btn-dark" href="https://shoz.in/o/01a21261-a374-7817-8fb7-c69b0a81811a" style="color:#fff;font:700 .95rem var(--sans);border:0">Member sign in</a>
   </nav>
 
@@ -410,16 +410,17 @@
             <article class="benefit"><span class="benefit-mark" aria-hidden="true">04</span><h3>A say in the association</h3><p>Take part in the association's activities and initiatives.</p></article>
           </div>
         </div>
-       <div class="membership-banner reveal">
-  <div>
-    <h3>Once a TTVian, always part of the family</h3>
-    <p>Every former student of Tribeni Tissues Vidyapith is welcome. Already a member? Sign in to access your membership ID and the alumni directory.</p>
-  </div>
-  <div class="membership-actions">
-    <a class="btn btn-dark" href="https://shoz.in/o/01a21261-a374-7817-8fb7-c69b0a81811a">Member sign in</a>
-    <a class="btn btn-ghost" href="https://shoz.in/o/01a21261-a374-7817-8fb7-c69b0a81811a">Register Now</a>
-  </div>
-</div>
+        <div class="membership-banner reveal">
+          <div>
+            <h3>Once a TTVian, always part of the family</h3>
+            <p>Every former student of Tribeni Tissues Vidyapith is welcome. Already a member? Sign in to access your membership ID and the alumni directory.</p>
+          </div>
+          <div class="membership-actions">
+            <a class="btn btn-dark" href="https://shoz.in/o/01a21261-a374-7817-8fb7-c69b0a81811a">Member sign in</a>
+            <a class="btn btn-ghost" href="https://shoz.in/o/01a21261-a374-7817-8fb7-c69b0a81811a">Register Now</a>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Gallery -->
@@ -533,7 +534,7 @@
           <p class="eyebrow">Get in touch</p>
           <h2 class="title">We'd love to hear from you.</h2>
           <div class="contact-list">
-            <div class="contact-item"><span class="contact-icon" aria-hidden="true">✉</span><div><strong>Email</strong><a href="mailto:ttvalumni26@gmail.com">ttvalumni26@gmail.com</a></div></div>
+            <div class="contact-item"><span class="contact-icon" aria-hidden="true">✉</span><div><strong>Email</strong><a href="mailto:ttvalumniassociation52@gmail.com">ttvalumniassociation52@gmail.com</a></div></div>
             <div class="contact-item"><span class="contact-icon" aria-hidden="true">⌖</span><div><strong>Address</strong><span>P.O. Chandrahati, Dist. Hooghly,<br>Tribeni, West Bengal - 712504</span></div></div>
           </div>
         </div>
@@ -541,7 +542,7 @@
           <p class="eyebrow">TTV Alumni Association</p>
           <h3>Every batch has a place here.</h3>
           <p>Questions about membership, the Alumni Meet or the association? Write to us and we will be glad to help.</p>
-          <a class="btn btn-dark" href="mailto:ttvalumni26@gmail.com">Send us an email <span aria-hidden="true">→</span></a>
+          <a class="btn btn-dark" href="mailto:ttvalumniassociation52@gmail.com">Send us an email <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -560,7 +561,7 @@
         </div>
         <div class="footer-col"><h2>Explore</h2><nav class="footer-links" aria-label="Explore"><a href="#about">About Us</a><a href="#meet">Alumni Meet</a><a href="#membership">Membership</a><a href="#gallery">Gallery</a></nav></div>
         <div class="footer-col"><h2>Community</h2><nav class="footer-links" aria-label="Community"><a href="#achievements">Achievements</a><a href="#contributions">Contributions</a><a href="#community">Office bearers</a><a href="#contact">Contact</a></nav></div>
-        <div class="footer-col"><h2>Join</h2><nav class="footer-links" aria-label="Join"><a href="https://ttv.iquesters.com/">Member sign in</a><a href="mailto:ttvalumni26@gmail.com?subject=Alumni%20membership">Membership enquiries</a><a href="mailto:ttvalumni26@gmail.com">Contact the association</a></nav></div>
+        <div class="footer-col"><h2>Join</h2><nav class="footer-links" aria-label="Join"><a href="https://ttv.iquesters.com/">Member sign in</a><a href="mailto:ttvalumniassociation52@gmail.com?subject=Alumni%20membership">Membership enquiries</a><a href="mailto:ttvalumniassociation52@gmail.com">Contact the association</a></nav></div>
       </div>
       <div class="footer-bottom">
         <span>© <span id="current-year">2026</span> TTV Alumni Association</span>
@@ -589,7 +590,7 @@
       toggle.addEventListener("click", function () { setMenu(toggle.getAttribute("aria-expanded") !== "true"); });
       drawer.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
-      window.matchMedia("(min-width: 1120px)").addEventListener("change", function (e) { if (e.matches) setMenu(false); });
+      window.matchMedia("(min-width: 1240px)").addEventListener("change", function (e) { if (e.matches) setMenu(false); });
 
       // Active nav link + scroll reveal
       var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
