@@ -62,8 +62,17 @@
     .btn-ghost-light { color: var(--white); border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.06); }
     .btn-ghost-light:hover { background: rgba(255,255,255,.14); }
 
-    /* Construction bar */
-    .construction-bar { padding: 8px 16px; color: #4c3519; background: var(--gold-light); font-size: .78rem; font-weight: 700; letter-spacing: .03em; text-align: center; }
+    /* Launch timer bar */
+    .launch-bar { padding: 8px 16px; color: #4c3519; background: var(--gold-light); font-size: .82rem; font-weight: 700; letter-spacing: .03em; text-align: center; }
+    .launch-bar strong { font-size: .95rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    #confetti-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 9999; pointer-events: none; }
+
+    /* External link pop-up */
+    .leave-box { width: min(420px, calc(100% - 32px)); margin: 16px auto auto; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); background: var(--white); box-shadow: var(--shadow); text-align: center; }
+    .leave-box::backdrop { background: rgba(11,22,38,.6); }
+    .leave-box h2 { margin-bottom: 8px; color: var(--navy-700); font: 600 1.35rem var(--serif); }
+    .leave-box p { margin-bottom: 18px; color: var(--muted); font-size: .92rem; }
+    .leave-actions { display: flex; justify-content: center; gap: 10px; }
 
     /* Header */
     .site-header { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid rgba(232,226,214,.7); background: rgba(255,255,255,.88); backdrop-filter: saturate(160%) blur(16px); -webkit-backdrop-filter: saturate(160%) blur(16px); }
@@ -300,9 +309,8 @@
   </style>
 </head>
 <body>
-  <div class="construction-bar" role="status" aria-live="polite">This website is under construction.</div>
-
   <header class="site-header">
+    <div class="launch-bar" id="launch-bar">Website launching soon</div>
     <div class="container nav-row">
       <a class="brand" href="#home" aria-label="TTV Alumni Association home">
         <svg class="brand-mark" role="img" aria-labelledby="logo-title" viewBox="0 0 64 64" fill="none">
@@ -328,7 +336,7 @@
   </header>
 
   <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
-    <a href="#home">Home</a><a href="#meet">Alumni Meet</a><a href="#membership">Membership</a><a href="#gallery">Gallery</a><a href="#jobs">Job Alerts</a><a href="#achievements">Achievements</a><a href="#contributions">Contributions</a><a href="#community">Committee</a><a href="#contact">Contact</a>
+    <a href="#home">Home</a><a href="#meet">Alumni Meet</a><a href="#membership">Membership</a><a href="#gallery">Gallery</a><a href="#achievements">Achievements</a><a href="#contributions">Contributions</a><a href="#community">Committee</a><a href="#contact">Contact</a>
     <a class="btn btn-dark" href="https://shoz.in/o/01a21261-a374-7817-8fb7-c69b0a81811a" style="color:#fff;font:700 .95rem var(--sans);border:0">Member sign in</a>
   </nav>
 
@@ -575,13 +583,31 @@
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
   </button>
 
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <dialog class="leave-box" id="leave-box" aria-labelledby="leave-title">
+    <h2 id="leave-title">You are leaving this website</h2>
+    <p>You will be taken to <strong>shoz.in</strong>. Click OK to proceed now, or you will be redirected in <strong id="leave-count">3</strong> s.</p>
+    <div class="leave-actions">
+      <button class="btn btn-gold" type="button" id="leave-ok">OK</button>
+      <button class="btn btn-ghost" type="button" id="leave-cancel">Cancel</button>
+    </div>
+  </dialog>
+
   <script>
     (function () {
       var toggle = document.querySelector(".menu-toggle");
       var drawer = document.getElementById("mobile-nav");
       var backToTop = document.querySelector(".back-to-top");
+      var header = document.querySelector(".site-header");
+
+      // Keep anchor links clear of the taller header
+      function fitHeader() { document.documentElement.style.scrollPaddingTop = (header.offsetHeight + 12) + "px"; }
+      window.addEventListener("resize", fitHeader);
+      fitHeader();
 
       function setMenu(open) {
+        if (open) drawer.style.top = header.getBoundingClientRect().bottom + "px";
         toggle.setAttribute("aria-expanded", String(open));
         toggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
         drawer.classList.toggle("is-open", open);
@@ -640,6 +666,246 @@
       backToTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
 
       document.getElementById("current-year").textContent = new Date().getFullYear();
+    })();
+  </script>
+
+  <!-- Launch timer and confetti
+  <script>
+    (function () {
+      // ========== CHANGE THE LAUNCH DATE HERE ==========
+      var LAUNCH_AT = "2026-12-26T19:48:00+05:30"; // YYYY-MM-DDTHH:MM:SS (+05:30 = IST)
+      // =================================================
+
+      var bar = document.getElementById("launch-bar");
+      var target = location.hash === "#preview" ? Date.now() + 5000 : new Date(LAUNCH_AT).getTime();
+
+      function pad(n) { return String(n).padStart(2, "0"); }
+
+      function update() {
+        var left = target - Date.now();
+        if (!(left > 0)) {
+          bar.textContent = "🎉 We’re live! Welcome to our website.";
+          blast();
+          return;
+        }
+        var s = Math.ceil(left / 1000);
+        bar.innerHTML = "Website launching in <strong>" + Math.floor(s / 86400) + "d " +
+          pad(Math.floor(s / 3600) % 24) + "h " + pad(Math.floor(s / 60) % 60) + "m " + pad(s % 60) + "s</strong>";
+        setTimeout(update, 250);
+      }
+
+      function blast() {
+        var canvas = document.getElementById("confetti-canvas");
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var ctx = canvas.getContext("2d");
+        var W = window.innerWidth, H = window.innerHeight;
+        canvas.width = W; canvas.height = H;
+        var colors = ["#ffb347", "#ff6b6b", "#4ecdc4", "#d49a4f", "#7c9cff", "#ff8fd8", "#8bd346"];
+        var bits = [], running = true, last = performance.now();
+
+        function rand(a, b) { return a + Math.random() * (b - a); }
+        function add(x, y, angle, speed) {
+          bits.push({ x: x, y: y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+            w: rand(6, 11), h: rand(4, 7), r: rand(0, 6.28), vr: rand(-.3, .3),
+            c: colors[Math.floor(Math.random() * colors.length)], life: 1 });
+        }
+        function cannons() {
+          for (var i = 0; i < 90; i++) {
+            add(0, H, -rand(.35, 1.25), rand(9, 19));
+            add(W, H, -Math.PI + rand(.35, 1.25), rand(9, 19));
+          }
+        }
+        function firework() {
+          var x = rand(W * .15, W * .85), y = rand(H * .15, H * .5);
+          for (var i = 0; i < 60; i++) add(x, y, i / 60 * 6.283, rand(2, 7));
+        }
+        function frame(now) {
+          var dt = Math.max(0, Math.min((now - last) / 16.67, 3)); last = now;
+          ctx.clearRect(0, 0, W, H);
+          bits = bits.filter(function (p) {
+            p.x += p.vx * dt; p.y += p.vy * dt;
+            p.vx *= .985; p.vy = p.vy * .985 + .22 * dt;
+            p.r += p.vr * dt; p.life -= .005 * dt;
+            if (p.life <= 0 || p.y > H + 30) return false;
+            ctx.save();
+            ctx.globalAlpha = Math.min(1, p.life * 2);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.r);
+            ctx.scale(1, Math.cos(p.r * 2));
+            ctx.fillStyle = p.c;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+            return true;
+          });
+          if (running || bits.length) requestAnimationFrame(frame);
+          else ctx.clearRect(0, 0, W, H);
+        }
+
+        cannons();
+        var show = setInterval(firework, 450);
+        setTimeout(cannons, 1400);
+        setTimeout(function () { clearInterval(show); running = false; }, 4500);
+        requestAnimationFrame(frame);
+      }
+
+      update();
+    })();
+  </script> -->
+
+  <!-- Launch timer and confetti -->
+<script>
+  (function () {
+    // ========== CHANGE THESE ==========
+    var LAUNCH_AT   = "2027-01-03T12:00:00+05:30"; // YYYY-MM-DDTHH:MM:SS (+05:30 = IST)
+    var COVER_COLOR = "#0f1d33";   // solid celebration background
+    var MESSAGE     = "We’re live!";
+    var CELEBRATE_MS = 5000;       // time on the celebration screen
+    var FADE_MS      = 3000;       // how slowly the website appears
+    // ==================================
+
+    var bar = document.getElementById("launch-bar");
+    var target = location.hash === "#preview" ? Date.now() + 5000 : new Date(LAUNCH_AT).getTime();
+
+    function pad(n) { return String(n).padStart(2, "0"); }
+
+    function update() {
+      var left = target - Date.now();
+      if (!(left > 0)) {
+        bar.textContent = "🎉 We’re live! Welcome to our website.";
+        celebrate();
+        return;
+      }
+      var s = Math.ceil(left / 1000);
+      bar.innerHTML = "Website launching in <strong>" + Math.floor(s / 86400) + "d " +
+        pad(Math.floor(s / 3600) % 24) + "h " + pad(Math.floor(s / 60) % 60) + "m " + pad(s % 60) + "s</strong>";
+      setTimeout(update, 250);
+    }
+
+    function celebrate() {
+      var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // Full-screen solid cover
+      var cover = document.createElement("div");
+      cover.setAttribute("role", "status");
+      cover.style.cssText = "position:fixed;inset:0;z-index:9998;display:flex;align-items:center;" +
+        "justify-content:center;padding:20px;text-align:center;color:#efc98f;opacity:1;" +
+        "font:700 clamp(3rem,11vw,7rem)/1.1 Fraunces,Georgia,serif;" +
+        "transition:opacity " + FADE_MS + "ms ease;background:" + COVER_COLOR;
+      cover.textContent = MESSAGE;
+      document.body.appendChild(cover);
+
+      // Lock the page while celebrating
+      var page = document.querySelectorAll("header, main, footer, #mobile-nav, .back-to-top");
+      function lock(on) {
+        page.forEach(function (el) { el.inert = on; });
+        document.documentElement.style.overflow = on ? "hidden" : "";
+      }
+      lock(true);
+
+      function reveal() {
+        cover.style.opacity = "0";
+        cover.style.pointerEvents = "none";
+        lock(false);
+        setTimeout(function () { cover.remove(); }, FADE_MS);
+      }
+
+      if (reduce) { setTimeout(reveal, 1500); return; }
+
+      var canvas = document.getElementById("confetti-canvas");
+      var ctx = canvas.getContext("2d");
+      var W = window.innerWidth, H = window.innerHeight;
+      canvas.width = W; canvas.height = H;
+      var colors = ["#ffb347", "#ff6b6b", "#4ecdc4", "#f6f1e7", "#7c9cff", "#ff8fd8", "#b8f27b"];
+      var bits = [], running = true, last = performance.now();
+
+      function rand(a, b) { return a + Math.random() * (b - a); }
+      function add(x, y, angle, speed) {
+        bits.push({ x: x, y: y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+          w: rand(7, 13), h: rand(5, 8), r: rand(0, 6.28), vr: rand(-.3, .3),
+          c: colors[Math.floor(Math.random() * colors.length)], life: 1 });
+      }
+      function cannons() {
+        for (var i = 0; i < 110; i++) {
+          add(0, H, -rand(.35, 1.35), rand(10, 22));
+          add(W, H, -Math.PI + rand(.35, 1.35), rand(10, 22));
+        }
+      }
+      function firework() {
+        var x = rand(W * .15, W * .85), y = rand(H * .12, H * .6);
+        for (var i = 0; i < 60; i++) add(x, y, i / 60 * 6.283, rand(2, 8));
+      }
+      function rain() {
+        for (var i = 0; i < 8; i++) add(rand(0, W), -10, Math.PI / 2, rand(2, 6));
+      }
+      function frame(now) {
+        var dt = Math.max(0, Math.min((now - last) / 16.67, 3)); last = now;
+        ctx.clearRect(0, 0, W, H);
+        bits = bits.filter(function (p) {
+          p.x += p.vx * dt; p.y += p.vy * dt;
+          p.vx *= .985; p.vy = p.vy * .985 + .18 * dt;
+          p.r += p.vr * dt; p.life -= .005 * dt;
+          if (p.life <= 0 || p.y > H + 30) return false;
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, p.life * 2);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.r);
+          ctx.scale(1, Math.cos(p.r * 2));
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+          return true;
+        });
+        if (running || bits.length) requestAnimationFrame(frame);
+        else ctx.clearRect(0, 0, W, H);
+      }
+
+      cannons();
+      var shower = setInterval(rain, 100);
+      var works = setInterval(firework, 450);
+      setTimeout(cannons, 1500);
+      setTimeout(function () {
+        clearInterval(shower);
+        clearInterval(works);
+        running = false;
+        reveal(); // leftover confetti keeps falling during the fade
+      }, CELEBRATE_MS);
+      requestAnimationFrame(frame);
+    }
+
+    update();
+  })();
+</script>
+  <!-- shoz.in redirect pop-up -->
+  <script>
+    (function () {
+      var box = document.getElementById("leave-box");
+      var count = document.getElementById("leave-count");
+      var url = "", timer = null;
+
+      function stop() { clearInterval(timer); timer = null; }
+      function close() { stop(); box.close(); }
+      function go() { close(); window.location.assign(url); }
+
+      document.addEventListener("click", function (e) {
+        var link = e.target.closest("a[href]");
+        if (!link || !/(^|\.)shoz\.in$/.test(link.hostname)) return;
+        if (e.ctrlKey || e.metaKey || e.shiftKey || !box.showModal) return;
+        e.preventDefault();
+        url = link.href;
+        var n = 3;
+        count.textContent = n;
+        stop();
+        box.showModal();
+        timer = setInterval(function () {
+          n--;
+          if (n > 0) count.textContent = n;
+          else go();
+        }, 1000);
+      });
+
+      document.getElementById("leave-ok").addEventListener("click", go);
+      document.getElementById("leave-cancel").addEventListener("click", close);
+      box.addEventListener("close", stop); // also covers the Esc key
     })();
   </script>
 </body>
