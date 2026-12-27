@@ -402,7 +402,7 @@
     </section>
 
     <!-- About / Membership -->
-    <section class="section section-cream" id="about">
+    <section class="section section-cream" id="membership">
       <div class="container">
         <div class="about-grid">
           <div class="about-copy reveal">
@@ -411,7 +411,7 @@
             <p>Some places become a part of our history. Some become a part of who we are. Our beloved Alma Mater, Tribeni Tissues Vidyapith, is both: the foundation of our stories, the roots of our identities and a bond that time can never diminish.</p>
             <blockquote>Once a TTVian, Always a TTVian.</blockquote>
           </div>
-          <div class="benefit-grid reveal" id="membership">
+          <div class="benefit-grid reveal">
             <article class="benefit"><span class="benefit-mark" aria-hidden="true">01</span><h3>Membership ID</h3><p>A unique TTVians membership ID and digital receipt for every payment.</p></article>
             <article class="benefit"><span class="benefit-mark" aria-hidden="true">02</span><h3>Alumni directory</h3><p>Find and reconnect with batchmates in the members-only directory.</p></article>
             <article class="benefit"><span class="benefit-mark" aria-hidden="true">03</span><h3>News and notices</h3><p>Announcements, reunion news and association updates first.</p></article>
@@ -587,7 +587,7 @@
 
   <dialog class="leave-box" id="leave-box" aria-labelledby="leave-title">
     <h2 id="leave-title">You are leaving this website</h2>
-    <p>You will be taken to <strong>shoz.in</strong>. Click OK to proceed now, or you will be redirected in <strong id="leave-count">3</strong> s.</p>
+    <p>You will be taken to <strong>shoz.in</strong>. Click OK to proceed now, or you will be redirected in <strong id="leave-count">5</strong> s.</p>
     <div class="leave-actions">
       <button class="btn btn-gold" type="button" id="leave-ok">OK</button>
       <button class="btn btn-ghost" type="button" id="leave-cancel">Cancel</button>
@@ -892,7 +892,7 @@
         if (e.ctrlKey || e.metaKey || e.shiftKey || !box.showModal) return;
         e.preventDefault();
         url = link.href;
-        var n = 3;
+        var n = 5;
         count.textContent = n;
         stop();
         box.showModal();
